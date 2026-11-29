@@ -1,0 +1,36 @@
+name: Update Pinterest feed
+
+on:
+  schedule:
+    - cron: "17 * * * *"   # her saat başı (UTC, :17'de)
+  workflow_dispatch: {}    # Actions sekmesinden elle çalıştırma
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-feed
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build feed
+        run: python etsy_to_pinterest.py
+      - name: Commit changes
+        run: |
+          git config user.name "feed-bot"
+          git config user.email "feed-bot@users.noreply.github.com"
+          git add docs/feed.xml data/state.json
+          if git diff --cached --quiet; then
+            echo "Değişiklik yok."
+          else
+            git commit -m "Update feed"
+            git push
+          fi
