@@ -1,1 +1,25 @@
-<!doctype html><meta charset="utf-8"><title>Feed</title><p><a href="feed.xml">feed.xml</a></p>
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pinterest CSV</title>
+<style>
+:root { --bg:#faf8f5; --fg:#1f1d1a; --muted:#6b665f; --line:#e4dfd7; --ok:#2f7a4a; --new:#b3401e; }
+@media (prefers-color-scheme: dark) { :root { --bg:#191816; --fg:#eeeae4; --muted:#a39d94; --line:#33302c; --ok:#6cc08b; --new:#ef8a68; } }
+body { background:var(--bg); color:var(--fg); font:16px/1.5 system-ui, sans-serif; margin:0; padding:32px 16px; }
+main { max-width:640px; margin:0 auto; }
+h1 { font-size:22px; margin:0 0 4px; } p { color:var(--muted); margin:0 0 24px; }
+table { width:100%; border-collapse:collapse; }
+th, td { text-align:left; padding:10px 8px; border-bottom:1px solid var(--line); }
+th { font-size:13px; color:var(--muted); font-weight:500; }
+tr.new td:nth-child(3) { color:var(--new); font-weight:600; }
+tr.ok td:nth-child(3) { color:var(--ok); }
+a { color:inherit; }
+</style></head><body><main>
+<h1>Pinterest'e yüklenecek ürünler</h1>
+<p>Her gün bulunan yeni Etsy ürünleri ayrı bir dosyada. "Yüklenmedi" yazan dosyaları indirip
+Pinterest → Ayarlar → Toplu Pin oluştur → .csv dosyası yükle kutusuna bırak. Her dosyayı bir kez yüklemen yeterli.</p>
+<table><thead><tr><th>Gün</th><th>Ürün</th><th>Durum</th><th></th></tr></thead>
+<tbody>
+<tr class="new"><td>2026-11-30</td><td>20</td><td>Yüklenmedi</td><td><a href="csv/pinler-2026-11-30.csv" download>CSV indir</a></td></tr>
+</tbody></table>
+</main></body></html>
