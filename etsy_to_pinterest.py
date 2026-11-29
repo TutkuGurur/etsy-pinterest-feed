@@ -180,19 +180,25 @@ def main():
     skipped = set(state.setdefault("skipped", []))  # zaten pinli olduğu için atlananlar
 
     fresh = []
+    errors = 0
     for shop in SHOPS:
         try:
             got = read_etsy_shop(shop)
             log(f"{shop}: Etsy akışında {len(got)} ürün")
             fresh += got
         except Exception as e:
+            errors += 1
             log(f"{shop}: HATA {e}")
 
     try:
         pinned = pinned_listing_ids(state)
         log(f"Pinterest: {len(pinned)} Etsy ürünü zaten pinli görünüyor")
     except Exception as e:
-        log(f"Pinterest profil akışı okunamadı, bu turda pin kontrolü atlanıyor: {e}")
+        # Pin kontrolü yapılamadan ürün eklersek zaten pinli bir ürün tekrar pinlenebilir;
+        # bu turda yeni ürün eklenmez, bir sonraki çalışmada tekrar denenir.
+        log(f"Pinterest profil akışı okunamadı, bu turda yeni ürün eklenmiyor: {e}")
+        errors += 1
+        fresh = [p for p in fresh if p["id"] in feed_items]
         pinned = set()
 
     added = []
@@ -223,7 +229,8 @@ def main():
     FEED_FILE.write_text(build_feed(ordered), "utf-8")
     STATE_FILE.write_text(json.dumps(state, ensure_ascii=False, indent=1), "utf-8")
     log(f"feed.xml: {len(ordered)} ürün ({len(added)} yeni)")
-    return 0 if fresh else 1
+    # Bir kaynak okunamadıysa iş hata versin ki GitHub Actions'ta kırmızı görünsün
+    return 1 if errors else 0
 
 
 if __name__ == "__main__":

@@ -4,6 +4,9 @@ on:
   schedule:
     - cron: "17 * * * *"   # her saat başı (UTC, :17'de)
   workflow_dispatch: {}    # Actions sekmesinden elle çalıştırma
+  push:                    # script değişince hemen bir kez çalışsın
+    branches: [main]
+    paths: ["etsy_to_pinterest.py", ".github/workflows/update-feed.yml"]
 
 permissions:
   contents: write
@@ -24,6 +27,7 @@ jobs:
       - name: Build feed
         run: python etsy_to_pinterest.py
       - name: Commit changes
+        if: always()
         run: |
           git config user.name "feed-bot"
           git config user.email "feed-bot@users.noreply.github.com"
